@@ -1,0 +1,35 @@
+name = "mmix-model"
+version = "0.1.0"
+license = "Apache-2.0 WITH LLVM-exception"
+defaultTargets = ["MMIX", "MMIXWare", "MMIXDemo", "mmix-run"]
+
+[[lean_lib]]
+name = "MMIX"
+srcDir = "mmix"
+globs = ["MMIX", "MMIX.+"]
+
+[[lean_lib]]
+name = "MMIXWare"
+srcDir = "mmix-ware"
+globs = ["MMIXWare", "MMIXWare.+"]
+
+[[lean_lib]]
+name = "MMIXDemo"
+srcDir = "mmix-demo"
+globs = ["MMIXDemo", "MMIXDemo.+"]
+
+[[lean_lib]]
+name = "MMIXRun"
+srcDir = "mmix-run"
+globs = ["MMIXRun", "MMIXRun.+"]
+
+[[lean_exe]]
+name = "mmix-run"
+root = "MMIXRun.Main"
+srcDir = "mmix-run"
+moreLinkObjs = ["hostStdio"]
+moreLinkArgs = ["-iwithsysroot", "/include/clang", "-idirafter", "/usr/include", "-O2"]
+
+[[input_file]]
+name = "hostStdio"
+path = "mmix-run/stdio.c"

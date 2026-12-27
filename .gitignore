@@ -1,0 +1,11 @@
+.lake/
+build/
+third_party/
+*.olean
+*.ilean
+*.c
+*.o
+*.mmo
+__pycache__/
+*.pyc
+!mmix-run/stdio.c
