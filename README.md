@@ -55,6 +55,10 @@ python3 mmix-run/tests/test_library.py --suite all
 
 The standalone differential suites in `mmix-run/tests/` (`fuzz_isa.py`, `fuzz_fp.py`, `fuzz_trips.py`, `demo_oracle.py`, `corpus_suite.py`, `cost_suite.py`, `supplement_suite.py`, `external_suites.py`) compare `mmix-run` against a locally built Knuth MMIXware oracle (`mmix` and `mmixal`). See [corpus/README.md](corpus/README.md) for the full test library catalog and cost-model results, and [docs/CLAIM.md](docs/CLAIM.md) for pinned versions, theorem inventory, and trust boundaries.
 
+## Contributing
+
+Contributions are welcome under `Apache-2.0 WITH LLVM-exception` with [DCO](DCO) sign-off (`git commit -s`). See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and technical requirements.
+
 ## License
 
 Licensed under the Apache License, Version 2.0 with LLVM Exceptions (`Apache-2.0 WITH LLVM-exception`). See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT), [CONTRIBUTORS](CONTRIBUTORS), and [NOTICE](NOTICE).
