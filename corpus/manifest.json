@@ -1,0 +1,259 @@
+{
+  "schema_version": 2,
+  "description": "Pinned external MMIX code corpora and helper tools fetched on demand into gitignored third_party/ for differential execution and cost-model verification. Third-party code is never committed into this Apache-2.0 WITH LLVM-exception repository.",
+  "build_tools": {
+    "cweb": {
+      "location": "third_party/cweb",
+      "git": "https://github.com/ascherer/cweb.git",
+      "commit": "15a2c6b9529a5b304cc8a2720650384593702cd2",
+      "license": "Levy/Knuth verbatim-distribution license (non-OSI; fetch-only)",
+      "notes": "Provides ctangle for building Knuth's MMIXware reference oracle (mmix, mmixal)."
+    }
+  },
+  "corpora": {
+    "mmixware": {
+      "title": "Knuth MMIXware (pinned 2016-08-04 reference)",
+      "location": "third_party/mmixware",
+      "category": "reference",
+      "url": "https://mmix.cs.hm.edu/src/mmix-20160804.tgz",
+      "sha256": "fad8e64fddf2d75cbcd5080616b47e11a2d292a428cdb0c12e579be680ecdee9",
+      "license": "Knuth verbatim-distribution license (boilerplate.w; non-OSI; fetch-only)",
+      "notes": "Pinned C oracle (mmix, mmixal built with gcc -O2 -std=gnu89, lring_size=256) plus 49 Knuth reference .mms programs."
+    },
+    "mmixware-2025": {
+      "title": "Knuth MMIXware (Stanford 2025 TAOCP Vol 4 additions)",
+      "location": "third_party/corpus/mmixware-2025",
+      "category": "reference",
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/programs/mmix.tar.gz",
+      "sha256": "b28b46b2ff44eafb4029b449262b145e538b2703f1d5b336cd429163408fafd9",
+      "extract_files": [
+        "approxGAD.mms",
+        "bugtest.mms",
+        "leadingbit.mms",
+        "mtxinv.mms",
+        "neri-hack.mms"
+      ],
+      "license": "Knuth verbatim-distribution license (boilerplate.w; non-OSI; fetch-only)",
+      "notes": "5 newer Knuth .mms programs added after mmix-20160804.tgz (Vol 4 bit-matrix/SADD tricks and BSPEC loader test)."
+    },
+    "mmixsamples": {
+      "title": "TAOCP MMIX Samples",
+      "location": "third_party/mmixsamples",
+      "category": "taocp",
+      "git": "https://github.com/theartofcomputerprogramming/mmixsamples.git",
+      "commit": "0668699e99d124439ee09848a428da3a9a1e5659",
+      "license": "MIT (Copyright 2020 Zartaj Majeed; fetched uniformly under third_party/)",
+      "notes": "18 curated TAOCP Vol 1 and Vol 3 sample programs."
+    },
+    "supplement": {
+      "title": "The MMIX Supplement to The Art of Computer Programming (Vol 1-3)",
+      "location": "third_party/corpus/supplement",
+      "category": "taocp",
+      "author": "Martin Ruckert (MMIXmasters)",
+      "homepage": "https://mmix.cs.hm.edu/supplement/index.html",
+      "archive": {
+        "url": "https://mmix.cs.hm.edu/supplement/supplement.zip",
+        "sha256": "20e8031fa34f8c1454ad1f4964ee1077ca25f12c9bda5392324168e5fa771dcd"
+      },
+      "lib_archive": {
+        "url": "https://mmix.cs.hm.edu/tools/testgen/lib.zip",
+        "sha256": "69b18139183cb3370506e010ae7c29a9c7bbcaa7c9f1e3cc85b50110393df4f7"
+      },
+      "aux_files": [
+        {
+          "path": "4.2.3/progda.dat",
+          "url": "https://mmix.cs.hm.edu/supplement/4.2.3/progda.dat",
+          "sha256": "be74d69d80ec838a6d516fc2e3513dd4fee67c9d98535021d66f92970818a443"
+        },
+        {
+          "path": "2.2.6/ex15.in.octa",
+          "url": "https://mmix.cs.hm.edu/supplement/2.2.6/ex15.in.octa",
+          "sha256": "2cf791383096ca766c752c15cbea4b0b72167be51506a973a546e3112304707c"
+        }
+      ],
+      "tools": {
+        "testgen.l": {
+          "url": "https://mmix.cs.hm.edu/src/testgen.l",
+          "sha256": "e1cff6e9a27bdd6118eb03414048c8e138e213a6936bb9ca9fd4566a649cb25b"
+        },
+        "testgen.c": {
+          "url": "https://mmix.cs.hm.edu/src/testgen.c",
+          "sha256": "8c3155733c5bb80e0a1362a8a07fe28d608be70dd753f6ed14c877d8321be2c5"
+        },
+        "symtab.c": {
+          "url": "https://mmix.cs.hm.edu/src/symtab.c",
+          "sha256": "0af7eb2132078d3ac58777df6d3a4517bb10ddee4478748462ca8e2f1a8f6edd"
+        },
+        "symtab.h": {
+          "url": "https://mmix.cs.hm.edu/src/symtab.h",
+          "sha256": "9cba0424fefcd5ed1adcf1855803c6f7aabe968c219c2b5da0e583be384092d0"
+        },
+        "rsixfour.c": {
+          "url": "https://mmix.cs.hm.edu/tools/rsixfour.c",
+          "sha256": "ab1bcecbc777a39732491983a8912a53e8f76a6fc0a36b98049ea4f4ea94ac8f"
+        },
+        "toocta.c": {
+          "url": "https://mmix.cs.hm.edu/tools/toocta.c",
+          "sha256": "0cad4e2cfc5d4e4fdcb351ed6ac22199bb909cca494f4bcccbbb3abb1347ba1d"
+        },
+        "tolocta.c": {
+          "url": "https://mmix.cs.hm.edu/tools/tolocta.c",
+          "sha256": "d4433caa38faf9d5d225b0c32ff91325cfb57394cbc413234edc90794867ef03"
+        }
+      },
+      "license": "All rights reserved (c) Martin Ruckert 2014 (no OSI license; fetch-only)",
+      "notes": "183 .mms + 183 .tst files across TAOCP sections 1.3.2-6.4, expanding to 895 self-checking test programs with internal rI runtime assertions."
+    },
+    "gimmix": {
+      "title": "GIMMIX User-Mode ISA, FP, Trip & Context Test Suite",
+      "location": "third_party/corpus/gimmix",
+      "category": "isa-verification",
+      "git": "https://github.com/Nils-TUD/GIMMIX.git",
+      "commit": "c0b96cd99884fa6bc3254174262768715e3c6a8f",
+      "license": "GPL-2.0-or-later (Copyright 2011 Nils Asmussen; copyleft; fetch-only)",
+      "notes": "75 user-mode .mms tests (tests/user/) + 17 diff tests (tests/diff/) with 27,966 independent register and memory octabyte assertions."
+    },
+    "checksmix": {
+      "title": "checksmix Golden Benchmarks and Examples",
+      "location": "third_party/corpus/checksmix",
+      "category": "benchmarks",
+      "git": "https://github.com/jac18281828/checksmix.git",
+      "commit": "413b9c9492f72ed3eeeebba4b36733c4ce0be584",
+      "license": "BSD-3-Clause (Copyright 2024 John A Cairns; fetched uniformly under third_party/)",
+      "notes": "Golden tests with mathematical EXPECT ground truth (ackermann, sqrt2, etc.) plus example programs (big_fib, prime, leapyear)."
+    },
+    "mmixbuch": {
+      "title": "Das MMIX Buch Companion Programs",
+      "location": "third_party/corpus/mmixbuch",
+      "category": "textbook",
+      "index_url": "https://mmix.cs.hm.edu/local/MMIXBuch/index.html",
+      "base_url": "https://mmix.cs.hm.edu/local/MMIXBuch/",
+      "license": "All rights reserved (no explicit OSI license; Munich University of Applied Sciences; fetch-only)",
+      "notes": "69 textbook .mms programs across intro, branching, loops, recursion, data structures, floating point, and trip handlers.",
+      "files": {
+        "Programme/ablauf/array1.mms": "773be0cd7916c2807aba0b37c8b8d41c1feed627f56f95fd344e507ef506a591",
+        "Programme/ablauf/array2.mms": "7e6ce42212762dcbf6bee003694fde47f1dbd12a127f3c60a9e58983343a9389",
+        "Programme/ablauf/basisindex.mms": "cc035591ff2b2fd2e2cb178f527b9027223f4350af434c359f2bb14fbb75efdf",
+        "Programme/ablauf/listtest.mms": "7d734c0d28fdffc000dbf5b7ea8c6bfb2a66c8c24af92fc19900adef18f903dd",
+        "Programme/ablauf/pipeline-demo.mms": "4d83639cb2e7ef18c5aead591a85f513faddee1ae6896049392f45db8aaacdf1",
+        "Programme/ablauf/regind.mms": "24d9606dc9f34d07569bd623fbc0b3bdbc6048c2c13faa78b807d4a802fd0a32",
+        "Programme/ablauf/trip.mms": "4446b1919a4bff5c2dc5d69bfcb4b02995abe2eaafba4a968cf5ce77ccd8ea75",
+        "Programme/append/div0.mms": "fcdd3746a7fad695b7dc734936ebbb1520fc82e27b48e3ec739dfe6bc7defa75",
+        "Programme/append/div0endlos.mms": "92091133fea6d4d5071edbfdb264c6eeb9305fe245889dc3ba15d6c553c98d89",
+        "Programme/append/div0subst.mms": "ab1c9c1087863fa2bfb7c91da9578c8815f0ce0a60225dad5ef35cc04b138770",
+        "Programme/append/rahmen.mms": "94d6f2dc26ab6454f348198d09ee873118210ef7b267afcf90dbda1a06512a7e",
+        "Programme/betrieb/copy.mms": "6207c1c6952a4747e57b9837b435ef1880c8fb54dc9e74f73e9ccb92861a5534",
+        "Programme/datenstrukt/abstand.mms": "121e3f630f7b116e1f82b802cce5f946367edca547774221c03b671bc743c175",
+        "Programme/datenstrukt/anzahl.mms": "522d428bf77e3b5ee947e72e13b64576224d8a94376ea2fc5d4afc187042172b",
+        "Programme/datenstrukt/argv.mms": "342d6433ee35207f19ea4d5415a336a0fb692b60f0460a4a0cc74994cdbfa40d",
+        "Programme/datenstrukt/arith-ldo-kurz.mms": "d7881c68979c56ba119b35793639f54f946edf5a07b325432d95dc868fcbc600",
+        "Programme/datenstrukt/bildmanip.mms": "718a0b0184810d7e1b079accb794ad72b6f66ebcac152efae80a81e3fcce5e54",
+        "Programme/datenstrukt/bmp.mms": "d9ec689188ecb004c3ca86b58d054b066216c627fdb571d41c458bebcf3b85e8",
+        "Programme/datenstrukt/bresenham.mms": "f5947ce005d911df3b12d41b5ce41545f01ee9dd83eeb9f3fa4beb401f64403c",
+        "Programme/datenstrukt/einlesen.mms": "2f77f49e382430a4bffe7d90f2a31f697554170a494a4d928c9448924a9f31d1",
+        "Programme/datenstrukt/extend.mms": "5e4c27ffc572968cbafc00f67dd7ef365c529e231af15aa2157b476b3ffb62a8",
+        "Programme/datenstrukt/f-fstr.mms": "a5269a1ae93704cd0c572882126ea6cad8a12c0c448f3fd21049c900ff1b6dc8",
+        "Programme/datenstrukt/ikarray.mms": "ad55a532716865529f15d38ea84ee18b3173a0bfe8f305e72900980d25b7fc2d",
+        "Programme/datenstrukt/klammer.mms": "06cc15d31238574f634ae18a3368fe01884028de000cdb9b44a2750a32790c4c",
+        "Programme/datenstrukt/klassen.mms": "6abcb45fbdecb7a984d875207b4b6be191b20ba35485d3f744f88aeb6872281c",
+        "Programme/datenstrukt/laenge.mms": "af5e8f0d44594fdd630a2e4d3e6877102a5e21c23450588f0a8ab3cf9f7cfc13",
+        "Programme/datenstrukt/loesche-n.mms": "7cf8b554865f74e1566e9fe855f95d587b688b3b7a89cf320b916a0667e8f981",
+        "Programme/datenstrukt/malloc.mms": "01c3ec211011d3f81dd0b168aeb6a83bc3d03c982ec4b2710d64c471ed96b496",
+        "Programme/datenstrukt/newton.mms": "c71464b93858e9aa819cdc975a99a9039b75e1a89820f3b44c530efb8f0fd546",
+        "Programme/datenstrukt/offsets.mms": "7cb89f0ed2197967a2d8a7909a2ad438b2e58d6ed7a21c17b4922783457ed333",
+        "Programme/datenstrukt/parity.mms": "f0e7cf633a36cc51d40fd6f1a4faec2be498cd70b237ac92a79e0178448c90b3",
+        "Programme/datenstrukt/polylaenge.mms": "d373a3cdd7d438fe835973c9554bcbfbb275f7d3d65cec691ebea87db950aeb9",
+        "Programme/datenstrukt/sin.mms": "e8a95fd89db6cbbb4e99f0d366a4da04dddc858bb44a53cfc6266bb7dd61f34d",
+        "Programme/datenstrukt/stack.mms": "2a276bfb4635fd1a0d64a52349aa1e14fd507ef8f524cb01b566a47ee0be73c7",
+        "Programme/datenstrukt/strcmp.mms": "3c5dd99499163d5907cc91170b54c3e82b7c9150cb60fc84970c498a6298664d",
+        "Programme/datenstrukt/strlen.mms": "530e0f72047a7cbcaca070818b84b3d190b01b0264113c4c77ee62de559ddebc",
+        "Programme/datenstrukt/total.mms": "826f5ec834abdcb4ce850c2b9e3a73c7661411d6cadd4cd24019ca6bdcb6eb25",
+        "Programme/datenstrukt/totalmain.mms": "16792d6a01e34aab75adaf9f8bc43ce5de8e2945728a5ee362e5813490ee82af",
+        "Programme/datenstrukt/totalopti.mms": "f143d473fb0e54eb212f60b7252ea18714a4b7e23c8878f8ec9fb0991c6b73a7",
+        "Programme/mmix-intro/arith-ldo.mms": "781e04b6b2b87829ecf0de71a044d90397e0604dbd262811d8a09f13a3a989ed",
+        "Programme/mmix-intro/arith-sto.mms": "0ba8ad143af4a9341dc5e23759d3eaf306c1986f3d88e0a90d1f728e55819247",
+        "Programme/mmix-intro/arithmetik-imm.mms": "f4858f6d6e11728ef00a320b2d9d86f5547605c9f78d6b2f80b486dde8da2927",
+        "Programme/mmix-intro/arithmetik.mms": "0f009d4120a918dce76c4be272524a2995fd7a35e4a0bf2e960657103d3f0707",
+        "Programme/mmix-intro/bruch.mms": "434cde3e5c791124a309736be1ae45e7f942acd1f8b5bd7ad9da7194969ddc8a",
+        "Programme/mmix-intro/simple-input-is.mms": "a25e105f2c8bc49ab8006f59af1c2726d8ce9b029a849d051ac94121005f08f3",
+        "Programme/mmix-intro/simple-input.mms": "031ba38cfef737005ab3c510569e1b2d47be274202f8459275849c3fa060a267",
+        "Programme/mmix-intro/simple-output.mms": "38d9c58f36f5c5c64c37c9297ac24829158d65c7c8eb2d1f6fc468c5eeb17eaa",
+        "Programme/unterprogram/binom.mms": "2ee9479147832bba5231b96e238c80d5d8f1f3ce4dfa098c90cdc298881701d2",
+        "Programme/unterprogram/byreference.mms": "628ad8e2f8311d7746d7972bfa9213c5a90f7108b3d94784de28a98474bf0d41",
+        "Programme/unterprogram/drzahl.mms": "720b9f2d3714ac9d82239a2e9e935e080d37ab5dcfd5e0dd56f06531347f08be",
+        "Programme/unterprogram/fakultaet.mms": "f308233656e34c96fca86f13f01e507f16a7389ac536e1fdd8751a2c776b1e17",
+        "Programme/unterprogram/fibonacci.mms": "b6cc211c1c1d3974ae87d71ad4d39554d7354bca847f50a6362354ceba64408a",
+        "Programme/unterprogram/formel.mms": "67a641af90e7f9d56a89239dc008b28fb3014d5f2b28428f8e3e7c150328b140",
+        "Programme/unterprogram/max.mms": "507aa776a4c74ee4bdfb107663ea9b9e0ee2efa529b87cc5ea885c0e7de5f536",
+        "Programme/unterprogram/paramblock.mms": "4d7d17a9b44cc2c826fcd7eb5d3abfd4927f87fbe12d462792f287a28bb191d5",
+        "Programme/unterprogram/putchar.mms": "25aef977f2e9a93de4b12f1372388a3a65fee8a5a44cc1ad7993071bbe2ba850",
+        "Programme/unterprogram/rekursiv.mms": "09784d44b500213e726438662633988ad73bdd9916ef54ac5b93c5f2d28e2ea4",
+        "Programme/unterprogram/rekursiv2.mms": "fddb68c6b5fa80e0f4c4cf1eb4e4df184bc4dcd208c8f512e399677d7b3f3b77",
+        "Programme/unterprogram/rekursiv3.mms": "7a1e27f5b3363ac6307503003d2f2309ced70b50e9a10ebb31d784fad21f9feb",
+        "Programme/verzweig/euklid.mms": "61f6d5743450240544d5d638cf79e6824f67fb744c7f358622b28219e35bbf12",
+        "Programme/verzweig/euklid2.mms": "010785f14e81fa52d5fbfd341dd2081e8527652ae43c25e5699c6e78f60aa010",
+        "Programme/verzweig/fak.mms": "6f6738d9c8737f40b8f100ca48352cef587f62420bc78e86f6894aae03fe58c3",
+        "Programme/verzweig/fak2.mms": "4f4a9553d2ec59a5c5faf893dd14258179aea1d4677bcb69a570ac80acedf69d",
+        "Programme/verzweig/max3.mms": "f7161868c8668235a4ad9249ce828cd90d631a13d63a79dad5677b477552e8e8",
+        "Programme/verzweig/pbnn-fehler.mms": "dfd5a4298d8578302c9c6aed5b3f98af28f26799797393c677a7edd3958060d9",
+        "Programme/verzweig/switch.mms": "a95e89fd0442d9fdd1b6917deb0cd7079881b16de5fca19817a4096c12528a6c",
+        "Programme/verzweig/tausch2.mms": "b9091fbf760a82428284eb0f5942afac48951a8ce21b973fc78c36b4ad6e35fd",
+        "Programme/verzweig/tohex-lokal.mms": "84df3a3bf3ed52142f364f695db3e984567143708a8301827e6a6676837fdcc1",
+        "Programme/verzweig/tohex1.mms": "8bbf096f1597daee8daf2b8304e3f4934eb936e26a6646055d7d95071ff07719"
+      }
+    },
+    "mmixmasters": {
+      "title": "MMIXmasters TAOCP Archive",
+      "location": "third_party/corpus/mmixmasters",
+      "category": "taocp",
+      "index_url": "https://mmix.cs.hm.edu/mmixmasters/index.html",
+      "base_url": "https://mmix.cs.hm.edu/mmixmasters/",
+      "license": "All rights reserved (no explicit OSI license; MMIXmasters archive; fetch-only)",
+      "notes": "42 community/Knuth-era TAOCP Vol 1-3 MMIX programs.",
+      "files": {
+        "1_3_2/1-3-2--21.mms": "860a2597bca827c210caaf3cab798abba0ca0e85ab6fa1c30f95efed90cffd49",
+        "1_3_2/1-3-2--29.mms": "6ccf53584c7dc506ee1af8c4c40fe2050acacd029c9a60340e23b7e745336284",
+        "1_3_3/1-3-3A.mms": "e96af04888242dc2e43562dcd484760e6f45cc50367d75c965d80e52c03befce",
+        "1_3_3/1-3-3B.mms": "08aa0538f2df22eaae35c2e8bce032449cf655741f51a1f2e1217c3eeeac2f20",
+        "1_3_3/1-3-3I.mms": "45cb22f11b26e299878cc6e034d4a32a73507762fb0b3e4e1ec997e1c192b3c6",
+        "1_3_3/1-3-3J.mms": "dc096b4eb49e5309b502da0d910c515dbc42ab4716ce599d26376d1d2183c0d9",
+        "2_3_2/S232PD-DIFF.mms": "5a749f41e5e13d4c9e97b92cefd5228653f2984a5bfc4ea3cf9b76c9f223ac0a",
+        "3_2_1_1E2/ex2.mms": "00aa94078d9ce76beec3da05be3260e22372c58d3b543c4065c6f03e39c240af",
+        "3_2_1_1E2/ex5ab.mms": "f859fd97224f26663bf49715429978959c26c94dd464cdc99fc0c64399a4ee0e",
+        "3_2_1_1E2/ex5c.mms": "0cbcbac38ffefc8cb58360eab072140447674f138b231a042617c312090d0ada",
+        "3_2_1_1E2/ex8.mms": "bfdb42180a5c4b401724a49718e46a0d1bed9b8d49387c7f3b0d53b1cb8806ca",
+        "3_2_2A/proga1.mms": "1ce1d57c81588895c29355ca8fca2ad8489bdeea561a8cb7fdf2cd4328fadba5",
+        "3_2_2A/proga2.mms": "aa966faab27715e5e7d4f56e484754145f8ae3fb83cc0a5309850ce42ce84b66",
+        "3_6/ex1.mms": "b5525bb256d733143780084a9613f39198deaa39f099a9289860c030d465a732",
+        "4_2_1A/fix.mms": "a73091db802a073fd2d962799cc152ad9d2f53e55212ceaa2e27ce6f4406fc4e",
+        "4_2_1A/fmod.mms": "e3896abd0019ad998a3c31c17e3a5db4225640f2003a6eb42db225d2728913dc",
+        "4_2_1A/proga.mms": "1ec0d0de723fa23d3b95cbeff9150fc017a21f4ac63c3f9206019aab9207ef4f",
+        "4_2_1A/progm.mms": "e3c10bef163873e1312cf2650d289299775c6481d5307ddf84a0d5a9e8c55d68",
+        "4_2_3A/ex6.mms": "b76d49d596ef6053438da0dbfb516a207a0c635bcf3bf1abaf25493826473711",
+        "4_2_3A/progda.mms": "a339c9555174dc3f239f422961de7c700c3a7a3b5afb979ce281944c425d6f9a",
+        "4_2_3A/progdd.mms": "7c36c0753eff6816685156c10eb138d4ed3df9d1aa24bee62ead087b44c85753",
+        "4_2_3A/progdmsimple.mms": "45e66569b3a60e47c6003208d45d71300926fc04e80fe0cfcf13eca1c9c6a3e8",
+        "4_3_1A/proga.mms": "0eb739f4e0db5219383e5c454a5a36eb86f2f296ec3177fee82a5f7dcfe5cc57",
+        "4_3_1A/progac.mms": "6dbd516a2c459b9251c7821eebde77cf64e19633b20cb874184de7df5af61131",
+        "4_3_1A/progb.mms": "8fb569988b42da3d70ad1b62ead93b2fae7f70eb4f72959384b4e2766dd3205d",
+        "4_3_1A/progd.mms": "fc31b7561f5f285d667423fc883fa3ba7fb97e2bcc42e6d95d31314c4c6d880a",
+        "4_3_1A/progm.mms": "3ccf7ce0ff01a455c27d20681cd15cba05e0fca8bdf3f71ae5ccd6677ad4acd0",
+        "4_3_1A/progms.mms": "07dd80a96cdb474e3cc584efc129ce0ab0877b48ba7defc02d9b477c3e57e877",
+        "4_3_1A/progs.mms": "6e9c30f9d3d18f443731438fa173a068a8426bec1cd4222128915cbd51fa595b",
+        "4_3_1A/shiftleft.mms": "57662bdb1e9e3d5bef3d47607e86bba6750e4fd4cbd7fb8172894bb15e7fc1a4",
+        "4_3_1A/shiftright.mms": "8554deae0bd11cc966f824f06dbb575f3aa487cf2b6323cc6dacfed40c3a37f1",
+        "4_4E13/ex13.mms": "042ef5fa3772bf32009b9bc780424727459b7862cf4fbe42378b217b83aa486f",
+        "4_4E13/example19.mms": "45518cf6bcbe80c45ae7502b0eb8aac87fd7a673b456a78af9e991e52065954c",
+        "4_4E13/example8.mms": "333b0617a83134629cfcffcfbef34ddbff283116b8e7fd44ad6608e0fe14d60c",
+        "4_4E13/method1a.mms": "d6ccee324280b35cda76365bc0a1b85e4d882717f6eaf11d70b7a9f4db83161b",
+        "4_4E13/method1b.mms": "047378af6428cd4e3382c50e4a895fb0450f8503aa420b984e6b061448607877",
+        "4_4E13/method2a.mms": "f21d19361fb4cdecdd5d07097df5c96ba8831e704fe6518b897984578d8333b0",
+        "4_4E13/method2aa.mms": "af6339c157909ca95bc12bdc2904b88c5a6d245ad625b7ff9ca8d8ada5d3a176",
+        "4_5_2/euclid.mms": "305644a0db3174306bf49b4406399c771eb219fcb83f04e38df471db8ef6a2b6",
+        "4_5_2/euclidb.mms": "9ace1d26cace9a1886bdec229112ed663d56c2c5948d6e01d9a026d7117351bb",
+        "4_6_3E2/xnmodw.mms": "0aa2d4169f7047928082c8bde22ff15d41d4f1f10e16ce39a1a15b50e3474b6b",
+        "4_6_3E2/xnmodws.mms": "bd819b6ebb489b607035103dd437f50c47b549234c52ccf84c75b309b05f6cdf"
+      }
+    }
+  }
+}

@@ -66,6 +66,8 @@ Both layers require the start address of an `Fread` or `Fwrite` buffer to be bel
 - Both simulators exceeded the two-second limit on `saddle1.mms`, `saddle2.mms`, `strcpy.mms`, `traffic.mms` and `valid.mms`. These runs contribute no equivalence claim.
 - The pinned assembler rejects `halves.mms` because `GREGTOP` is unknown and `number1.mms` because `Main` is undefined.
 
+For the extended external test library (*The MMIX Supplement to TAOCP*, `GIMMIX`, `checksmix`, *Das MMIX Buch*, `MMIXmasters`, and Knuth's 2025 Vol 4 additions) and isolated `(υ, μ)` cost-table verification, see [`corpus/README.md`](../corpus/README.md).
+
 The three demo objects also match their Lean specifications. The recursive demo reaches 362 live octas and the C trace confirms 107 spills and 107 reloads.
 
 | Demo | Exit | υ | μ |

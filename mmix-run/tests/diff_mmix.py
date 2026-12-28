@@ -42,23 +42,24 @@ def invoke(cmd, cwd, stdin=b"", seconds=6):
     return p
 
 
-def assemble(src, directory):
+def assemble(src, directory, buf_size=250):
     if src.suffix == ".mmo":
         return src
     obj = directory / src.with_suffix(".mmo").name
-    # The supplied Makefile calls mmixal with -x and a 250-byte line buffer.
-    p = invoke([WARE / "mmixal", "-x", "-b", "250", "-o", obj, src.resolve()], directory)
+    # The supplied Makefile calls mmixal with -x and a 250-byte line buffer;
+    # larger generated OCTA tables in The MMIX Supplement need -b 1000.
+    p = invoke([WARE / "mmixal", "-x", "-b", str(buf_size), "-o", obj, src.resolve()], directory)
     if p.returncode or not obj.is_file():
         raise Failure("assembler_failure", (p.stderr + p.stdout).decode(errors="replace")[:200].strip())
     return obj
 
 
 def compare(src, args=(), stdin=b"", fixtures=None, seconds=6, check_object=None, input_file=None,
-            check_stderr=False):
+            check_stderr=False, buf_size=250, dump_mem=(), check_stdout=None):
     """Use identical argv and independent copies of every file fixture."""
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        obj = assemble(Path(src), base)
+        obj = assemble(Path(src), base, buf_size=buf_size)
         if check_object:
             check_object(obj.read_bytes())
         c, lean = base / "c", base / "lean"
@@ -70,6 +71,8 @@ def compare(src, args=(), stdin=b"", fixtures=None, seconds=6, check_object=None
         argv = [obj.name, *args]
         c_opts = ["-f"+input_file] if input_file else []
         run_opts = ["--stdin-file", input_file] if input_file else []
+        for rng in dump_mem:
+            run_opts.extend(["--dump-mem", rng])
         # Run both sides even for nonterminating demonstrations. A crash
         # on either side takes precedence over a timeout on the other.
         ref = actual = None
@@ -118,6 +121,8 @@ def compare(src, args=(), stdin=b"", fixtures=None, seconds=6, check_object=None
                 diffs.append(f"file {name} differs")
         if diffs:
             raise Failure("semantic_mismatch", ", ".join(diffs))
+        if check_stdout:
+            check_stdout(stdout, state)
         return state
 
 

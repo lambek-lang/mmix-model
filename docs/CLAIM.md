@@ -32,14 +32,18 @@ The audit checks import coverage (including top-level `<Lib>.lean` files), requi
 | [Floating point](../mmix-run/tests/fuzz_fp.py) | 30,108/30,108 | 160 batches exporting result bits and `rA` |
 | [Trips and RESUME](../mmix-run/tests/fuzz_trips.py) | 112/112 | 98 normal comparisons and 14 illegal-instruction checks |
 | [Verified demos](../mmix-run/tests/demo_oracle.py) | 3/3 | Both simulators agree with the Lean specifications |
-| [Source corpus](COVERAGE.md#corpus-classification) | 60 passes in 67 sources | Five paired timeouts and two assembler failures |
+| [Cost table & branch prediction](../mmix-run/tests/cost_suite.py) | 129/129 | Isolated `(υ, μ)` cost rows, all 32 `B*`/`PB*` taken/untaken pairs, `TRAP`/`TRIP`/`RESUME`, `SAVE`/`UNSAVE`, `0μ` stack spills, and internal `ΔrI`/`ΔrU` |
+| [Core source corpus](COVERAGE.md#corpus-classification) | 60 passes in 67 sources | Five paired timeouts and two assembler failures (`mmixware` + `mmixsamples`) |
+| [The MMIX Supplement (+rI)](../mmix-run/tests/supplement_suite.py) | 890 passes in 936 entries | 40,609,654 instructions, 60,754,878 υ, 11,252,010 μ; **115/115** internal `runtime.mms` `rI` assertions passed (with upstream `SRU 32→40` fix); 5 upstream assembler failures, 41 upstream missing fixtures |
+| [GIMMIX user-mode](../mmix-run/tests/external_suites.py) | 77/77 | 1,629 registers + 26,337 memory octabytes (27,966 state assertions verified via `--dump-json --dump-mem`) |
+| [checksmix / MMIXBuch / MMIXmasters / mmixware-2025](../corpus/README.md) | 91 passes in 132 sources | Zero mismatches; 2/2 golden `EXPECT` checks (`ackermann`, `sqrt2`); 4 paired timeouts and 37 fragment/dialect assembler failures |
 
 The trip probes also compare guest stderr. For illegal instructions, stock MMIXware prints a diagnostic and stops, while the Lean host reports `.illegalInstruction`. Those 14 probes compare the rejection category. The trip dispatch, injected execution and general FP behavior are tested against C. The Lean proofs above do not establish C equivalence.
 
 - The pinned oracle is `mmix-20160804.tgz` (SHA-256 `fad8e64fddf2d75cbcd5080616b47e11a2d292a428cdb0c12e579be680ecdee9`), tangled with `ctangle` (`ascherer/cweb`) and compiled with `gcc -O2 -std=gnu89`, `lring_size = 256`.
-- The corpus includes Knuth's `mmixware` sample `.mms` programs, `theartofcomputerprogramming/mmixsamples` (commit `0668699e99d124439ee09848a428da3a9a1e5659`), and the fixtures described in [COVERAGE.md](COVERAGE.md).
+- All external corpora (pinned SHA-256 digests, git commits, and licenses) are cataloged in [`corpus/manifest.json`](../corpus/manifest.json) and fetched on demand into gitignored `third_party/` by [`scripts/fetch_corpus.py`](../scripts/fetch_corpus.py). See [`corpus/README.md`](../corpus/README.md) for the full breakdown and [`test_library.py`](../mmix-run/tests/test_library.py) for the unified runner.
 - The [differential gate](../mmix-run/tests/diff_mmix.py) compares byte-exact stdout, POSIX exit status, halt address, instruction count, branch guesses, `(υ, μ)`, and output files. Stock `mmix -s` appends statistics to stdout. Only its final report is removed. Directed probes export selected registers and memory through `Fwrite`. Stock MMIXware supplies no full state dump for comparison.
-- `--dump-json` reports the full unsigned exit octa and nonzero logical registers on stderr. POSIX exposes its low byte. `--stdin-file PATH` matches `mmix -fPATH` for programs that read to EOF. Without this option, Knuth's interactive stdin buffer treats end of input as a panic.
+- `--dump-json` reports the full unsigned exit octa, nonzero logical registers, `rI`, `rU`, and (when `--dump-mem LO..HI` is supplied) requested memory octabyte ranges on stderr. POSIX exposes the exit octa's low byte. `--stdin-file PATH` matches `mmix -fPATH` for programs that read to EOF. Without this option, Knuth's interactive stdin buffer treats end of input as a panic.
 - The supplied `mmix` binary has SHA-256 `bfc09bf9bee999be7a4b0786437eb789b374282e7a455f1300f01e52a5ad2fbb` and `mmixal` has SHA-256 `c4410afcf444de19261e1bb5ecfe5875d85850e9042230acf5651aec140f8439`. The low tetra of `rN` records this simulator's build timestamp, `0x6b31316a`. Rebuilding MMIXware can change that constant.
 
 ## Trust boundary
